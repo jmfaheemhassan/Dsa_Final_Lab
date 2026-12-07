@@ -1,0 +1,49 @@
+// Q7: Binary search diye array theke number khuje ber kora
+// Note: Binary search er jonno array SORTED hote hobe (ascending), tai input dewar por sort kora hoyeche.
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, key, complexity = 0;
+    cout << "Enter the number of elements: ";
+    cin >> n;
+    int arr[n];
+    cout << "Enter " << n << " elements: ";
+    for (int i = 0; i < n; i++) cin >> arr[i];
+
+    // bubble sort (shudhu sorted korar jonno, complexity count e dhora hoyni)
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - i - 1; j++)
+            if (arr[j] > arr[j + 1]) {
+                int t = arr[j]; arr[j] = arr[j + 1]; arr[j + 1] = t;
+            }
+
+    cout << "Sorted array: ";
+    for (int i = 0; i < n; i++) cout << arr[i] << " ";
+
+    cout << "\nEnter the number to search: ";
+    cin >> key;
+
+    int low = 0, high = n - 1, pos = -1;
+    while (low <= high) {
+        complexity++;                // protibar ekta step (array ordhek hoye jay)
+        int mid = low + (high - low) / 2;
+        if (arr[mid] == key) {
+            pos = mid;
+            break;
+        } else if (arr[mid] < key) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+
+    if (pos != -1)
+        cout << "Number found at index " << pos << " (position " << pos + 1 << ")" << endl;
+    else
+        cout << "Number not found" << endl;
+
+    cout << "Steps taken = " << complexity << endl;
+    cout << "Time Complexity: Best O(1), Average/Worst O(log n)" << endl;
+    return 0;
+}

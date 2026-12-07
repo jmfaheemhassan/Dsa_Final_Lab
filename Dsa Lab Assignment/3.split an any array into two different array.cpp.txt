@@ -1,0 +1,27 @@
+// Q3: Ekta array ke duita alada array te bhag kora
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, complexity = 0;
+    cout << "Enter the number of elements: ";
+    cin >> n;
+    int arr[n];
+    cout << "Enter " << n << " elements: ";
+    for (int i = 0; i < n; i++) { cin >> arr[i]; complexity++; }
+
+    int mid = n / 2;                 // prothom ordheck = mid ta element
+    int first[mid], second[n - mid];
+
+    for (int i = 0; i < mid; i++) { first[i] = arr[i]; complexity++; }
+    for (int i = mid; i < n; i++) { second[i - mid] = arr[i]; complexity++; }
+
+    cout << "First array: ";
+    for (int i = 0; i < mid; i++) { cout << first[i] << " "; complexity++; }
+    cout << "\nSecond array: ";
+    for (int i = 0; i < n - mid; i++) { cout << second[i] << " "; complexity++; }
+
+    cout << "\nOperations count = " << complexity << endl;
+    cout << "Time Complexity: O(n)" << endl;
+    return 0;
+}

@@ -1,0 +1,33 @@
+// Q5: Linear search diye array theke number khuje ber kora
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, key, complexity = 0;
+    cout << "Enter the number of elements: ";
+    cin >> n;
+    int arr[n];
+    cout << "Enter " << n << " elements: ";
+    for (int i = 0; i < n; i++) cin >> arr[i];
+
+    cout << "Enter the number to search: ";
+    cin >> key;
+
+    int pos = -1;
+    for (int i = 0; i < n; i++) {
+        complexity++;                // protibar ekta comparison
+        if (arr[i] == key) {
+            pos = i;
+            break;
+        }
+    }
+
+    if (pos != -1)
+        cout << "Number found at index " << pos << " (position " << pos + 1 << ")" << endl;
+    else
+        cout << "Number not found" << endl;
+
+    cout << "Comparisons made = " << complexity << endl;
+    cout << "Time Complexity: Best O(1), Average/Worst O(n)" << endl;
+    return 0;
+}

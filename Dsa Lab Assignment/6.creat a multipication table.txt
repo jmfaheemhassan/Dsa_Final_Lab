@@ -1,0 +1,19 @@
+// Q6: n er pahar (multiplication table) toiri kora
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, complexity = 0;
+    cout << "Enter a number: ";
+    cin >> n;
+
+    cout << "Multiplication table of " << n << ":" << endl;
+    for (int i = 1; i <= 10; i++) {
+        cout << n << " x " << i << " = " << n * i << endl;
+        complexity++;
+    }
+
+    cout << "Operations count = " << complexity << endl;
+    cout << "Time Complexity: O(1) (loop fixed 10 bar chole; jodi range k hoy tahole O(k))" << endl;
+    return 0;
+}

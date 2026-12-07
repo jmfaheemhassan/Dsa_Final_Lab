@@ -1,0 +1,32 @@
+// Q4: Duita array er summation ekta array te rakha ebong average ber kora
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, complexity = 0;
+    cout << "Enter the number of elements (for both arrays): ";
+    cin >> n;
+    int a[n], b[n], sum[n];
+
+    cout << "Enter " << n << " elements of first array: ";
+    for (int i = 0; i < n; i++) { cin >> a[i]; complexity++; }
+    cout << "Enter " << n << " elements of second array: ";
+    for (int i = 0; i < n; i++) { cin >> b[i]; complexity++; }
+
+    int total = 0;
+    for (int i = 0; i < n; i++) {
+        sum[i] = a[i] + b[i];        // index onujayi jog
+        total += sum[i];
+        complexity++;
+    }
+
+    cout << "Sum array: ";
+    for (int i = 0; i < n; i++) { cout << sum[i] << " "; complexity++; }
+
+    double average = (double)total / n;
+    cout << "\nAverage = " << average << endl;
+
+    cout << "Operations count = " << complexity << endl;
+    cout << "Time Complexity: O(n)" << endl;
+    return 0;
+}
